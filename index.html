@@ -3,7 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <title>Hello</title>
+
+  <!-- Favicon: waving hand emoji -->
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>👋</text></svg>"
+  >
+
   <style>
+    :root {
+      --bg-light: #ffffff;
+      --text-light: #000000;
+      --bg-dark: #000000;
+      --text-dark: #ffffff;
+    }
+
     html, body {
       height: 100%;
       margin: 0;
@@ -13,12 +27,48 @@
       display: flex;
       align-items: center;
       justify-content: center;
+
       font-family: Helvetica, Arial, sans-serif;
       font-size: 64px;
+      letter-spacing: -0.02em;
+
+      background-color: var(--bg-light);
+      color: var(--text-light);
+    }
+
+    /* Dark mode */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: var(--bg-dark);
+        color: var(--text-dark);
+      }
+    }
+
+    /* Fade-in animation */
+    .hello {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .hello {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
     }
   </style>
 </head>
 <body>
-  Hello.
+  <div class="hello">Hello</div>
 </body>
 </html>
